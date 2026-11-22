@@ -85,7 +85,10 @@ public partial class NodeState : ColorRect
 			}
 		}
 	}
-
+	public Color GetDefaultColor()
+	{
+		return clr;
+	}
 	public void SetDefaultColor(Color clr)
 	{
 		if(this.clr == Color) Color = clr;

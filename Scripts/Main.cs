@@ -3,7 +3,7 @@ using System;
 
 public partial class Main : Node2D
 {
-    private Graph graph;
+    private static Graph graph;
 
     public override void _Ready()
     {
@@ -12,7 +12,7 @@ public partial class Main : Node2D
         for(int i=1;i<TicTacToe.states.Count;i++)
         {
             State pom = TicTacToe.states[i] as State;
-            graph.AddState(pom.GetMoves(),pom.GetState());
+            graph.AddState(TicTacToe.GetMoves(pom.GetState()),pom.GetState());
         }
         CallDeferred("SetEdges");
     }
@@ -25,29 +25,29 @@ public partial class Main : Node2D
             for(int j=0;j<pom.next.Count;j++)
             {
                 
-                graph.AddEdge(graph.GetNode(pom.GetMoves(),pom.GetState()),graph.GetNode(GetMoves(pom.next[j]),pom.next[j]));
+                graph.AddEdge(graph.GetNode(TicTacToe.GetMoves(pom.GetState()),pom.GetState()),graph.GetNode(TicTacToe.GetMoves(pom.next[j]),pom.next[j]));
             }
         }
-        Highlight(CheckManager.GetInstance().GetAnyWinCheck());
+        Highlight(CheckManager.GetInstance().GetXSureWin());
     }
-    public int GetMoves(int state)
-    {
-        int br=0;
-        int xs = state % 512;
-        int os = (state-xs) / 512;
-        for(int i=0;i<9;i++)
-        {
-            if((xs & TicTacToe.GetBinary(i)) > 0)
-            {
-                br++;
-            }
-            if((os & TicTacToe.GetBinary(i)) > 0)
-            {
-                br++;
-            }
-        }
-        return br;
-    }
+    // public int GetMoves(int state)
+    // {
+    //     int br=0;
+    //     int xs = state % 512;
+    //     int os = (state-xs) / 512;
+    //     for(int i=0;i<9;i++)
+    //     {
+    //         if((xs & TicTacToe.GetBinary(i)) > 0)
+    //         {
+    //             br++;
+    //         }
+    //         if((os & TicTacToe.GetBinary(i)) > 0)
+    //         {
+    //             br++;
+    //         }
+    //     }
+    //     return br;
+    // }
 
     public void Highlight(Check check)
     {
@@ -67,6 +67,12 @@ public partial class Main : Node2D
                 }
             }
         }
+    }
+    public static bool IsColored(int state)
+    {
+        
+
+        return graph.IsColored(state);
     }
 
 }

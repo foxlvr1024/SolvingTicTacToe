@@ -89,7 +89,7 @@ public partial class TicTacToe : Node
         }
         for(int i=0;i<states.Count;i++)
         {
-            arr[(states[i] as State).GetMoves()]++;
+            arr[TicTacToe.GetMoves((states[i] as State).GetState())]++;
         }
         for(int i=1;i<10;i++)
         {
@@ -148,5 +148,38 @@ public partial class TicTacToe : Node
 
         return false;
     }
-    
+    public static int GetMoves(int state)
+    {
+        int br=0;
+        int xs = state % 512;
+        int os = (state-xs) / 512;
+        for(int i=0;i<9;i++)
+        {
+            if((xs & TicTacToe.GetBinary(i)) > 0)
+            {
+                br++;
+            }
+            if((os & TicTacToe.GetBinary(i)) > 0)
+            {
+                br++;
+            }
+        }
+        return br;
+    }
+    public static int GetNextNodes(int state)
+    {
+        State pom = states[states.IndexOf(new State(state))] as State;
+        return pom.GetNext().Count();
+    }
+    public static int GetColoredNodes(int state)
+    {
+        int br=0;
+        State pom = states[states.IndexOf(new State(state))] as State;
+        foreach(int child in pom.GetNext())
+        {
+            if(Main.IsColored(child)) br++;
+        }
+        return br;
+
+    }
 }

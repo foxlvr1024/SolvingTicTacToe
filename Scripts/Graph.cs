@@ -50,4 +50,8 @@ public partial class Graph : HBoxContainer
 	{
 		return grids[place-1].GetChildCount();
 	}
+	public bool IsColored(int state)
+	{
+		return GetNode(TicTacToe.GetMoves(state),state).GetDefaultColor() == new Color("00ff00");
+	}
 }
