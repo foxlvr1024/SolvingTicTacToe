@@ -14,11 +14,13 @@ public partial class CheckManager : Node
     private AnyWinCheck anyWinCheck;
     private Reset reset;
     private XSureWin xSureWin;
+    private OSureWin oSureWin;
     private CheckManager()
     {
         anyWinCheck = new AnyWinCheck();
         reset = new Reset();
         xSureWin = new XSureWin();
+        oSureWin = new OSureWin();
     }
 
 
@@ -33,5 +35,9 @@ public partial class CheckManager : Node
     public XSureWin GetXSureWin()
     {
         return xSureWin;
+    }
+    public OSureWin GetOSureWin()
+    {
+        return oSureWin;
     }
 }
