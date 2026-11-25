@@ -15,12 +15,16 @@ public partial class CheckManager : Node
     private Reset reset;
     private XSureWin xSureWin;
     private OSureWin oSureWin;
+    private XOrDraw xOrDraw;
+    private OOrDraw oOrDraw;
     private CheckManager()
     {
         anyWinCheck = new AnyWinCheck();
         reset = new Reset();
         xSureWin = new XSureWin();
         oSureWin = new OSureWin();
+        xOrDraw = new XOrDraw();
+        oOrDraw = new OOrDraw();
     }
 
 
@@ -39,5 +43,13 @@ public partial class CheckManager : Node
     public OSureWin GetOSureWin()
     {
         return oSureWin;
+    }
+    public XOrDraw GetXOrDraw()
+    {
+        return xOrDraw;
+    }
+    public OOrDraw GetOOrDraw()
+    {
+        return oOrDraw;
     }
 }
