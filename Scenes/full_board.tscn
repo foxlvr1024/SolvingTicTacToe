@@ -32,6 +32,7 @@ offset_right = -452.0
 offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(350, 300)
 script = ExtResource("1_bwb3i")
 
 [node name="BoardBG" parent="." unique_id=1276118816 instance=ExtResource("1_vtbwd")]

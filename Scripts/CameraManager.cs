@@ -21,8 +21,16 @@ public partial class CameraManager : Node2D
         if(@event is InputEventMouseButton mouse)
         {
             if(mouse.ButtonIndex == MouseButton.Left) IsPressed = mouse.Pressed;
-            if(mouse.ButtonIndex == MouseButton.WheelUp && camera.Zoom.X>0.5f) camera.Zoom -= new Vector2(0.01f,0.01f);
-            if(mouse.ButtonIndex == MouseButton.WheelDown && camera.Zoom.X<3f) camera.Zoom += new Vector2(0.01f,0.01f);
+            if(mouse.ButtonIndex == MouseButton.WheelUp && camera.Zoom.X>0.5f) 
+            {
+                camera.Zoom -= new Vector2(0.01f,0.01f);
+                board.Scale = camera.Zoom.Inverse();
+            }
+            if(mouse.ButtonIndex == MouseButton.WheelDown && camera.Zoom.X<3f)
+            {
+                 camera.Zoom += new Vector2(0.01f,0.01f);
+                 board.Scale = camera.Zoom.Inverse();
+            }
             //GD.Print(camera.Zoom);
         }
     }

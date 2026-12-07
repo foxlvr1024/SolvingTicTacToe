@@ -47,7 +47,7 @@ public partial class NodeState : ColorRect
 					if(Color==clr)
 					{
 						Color = new Color("ff0000");
-						SetLines(1);
+						SetLines(7);
 					}
 					else
 					{
@@ -63,7 +63,7 @@ public partial class NodeState : ColorRect
 		foreach(Line2D line in GetChildren())
 		{
 			line.ZIndex=z;
-			line.DefaultColor = z>0 ? new Color("00ff00") : new Color("000000");
+			line.DefaultColor = z>0 ? new Color("ffea00") : new Color("000000");
 		}
 	}
 
