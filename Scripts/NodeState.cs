@@ -40,6 +40,7 @@ public partial class NodeState : ColorRect
 				if(mb.ShiftPressed)
 				{
 					View(state);
+					Main.Show(state);
 				}
 				else
 				{
@@ -85,6 +86,7 @@ public partial class NodeState : ColorRect
 				s="";
 			}
 		}
+
 	}
 	public Color GetDefaultColor()
 	{

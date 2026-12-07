@@ -1,20 +1,58 @@
 [gd_scene format=3 uid="uid://dieuyne3uj58x"]
 
+[ext_resource type="Script" uid="uid://2ybume1n8jmg" path="res://Scripts/FullBoard.cs" id="1_bwb3i"]
 [ext_resource type="PackedScene" uid="uid://e1vg30763jdp" path="res://Scenes/board_bg.tscn" id="1_vtbwd"]
 [ext_resource type="PackedScene" uid="uid://c2kprcex0np23" path="res://Scenes/board.tscn" id="2_bwb3i"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtbwd"]
+bg_color = Color(0.5882353, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bwb3i"]
+bg_color = Color(0.78431374, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_082ri"]
+bg_color = Color(0.39215687, 0, 0, 1)
+
+[sub_resource type="Theme" id="Theme_68ny1"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.7204672, 0.7204675, 0.72046816, 1)
+Button/colors/font_pressed_color = Color(0.3180198, 0.31801978, 0.31801975, 1)
+Button/font_sizes/font_size = 48
+Button/styles/hover = SubResource("StyleBoxFlat_vtbwd")
+Button/styles/normal = SubResource("StyleBoxFlat_bwb3i")
+Button/styles/pressed = SubResource("StyleBoxFlat_082ri")
+
 [node name="FullBoard" type="Control" unique_id=528541213]
+custom_minimum_size = Vector2(700, 600)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -452.0
+offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_bwb3i")
 
 [node name="BoardBG" parent="." unique_id=1276118816 instance=ExtResource("1_vtbwd")]
-layout_mode = 0
+layout_mode = 1
 offset_right = 600.0
 offset_bottom = 600.0
 
 [node name="Board" parent="." unique_id=779349854 instance=ExtResource("2_bwb3i")]
-layout_mode = 0
+layout_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=66129794]
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_bottom = 75.0
+grow_horizontal = 0
+focus_mode = 0
+theme = SubResource("Theme_68ny1")
+text = "X"
+
+[connection signal="pressed" from="Button" to="." method="UnShow"]

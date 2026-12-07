@@ -4,9 +4,10 @@ using System;
 public partial class Main : Node2D
 {
     private static Graph graph;
-
+    private static CameraManager cameraManager;
     public override void _Ready()
     {
+        cameraManager = GetNode<CameraManager>("CameraManager");
         graph = GetNode<Graph>("Graph");
         //graph._Ready();
         for(int i=1;i<TicTacToe.states.Count;i++)
@@ -28,7 +29,7 @@ public partial class Main : Node2D
                 graph.AddEdge(graph.GetNode(TicTacToe.GetMoves(pom.GetState()),pom.GetState()),graph.GetNode(TicTacToe.GetMoves(pom.next[j]),pom.next[j]));
             }
         }
-        Highlight(CheckManager.GetInstance().GetOSureWin());
+        Highlight(CheckManager.GetInstance().GetXSureWin());
     }
     // public int GetMoves(int state)
     // {
@@ -74,5 +75,8 @@ public partial class Main : Node2D
 
         return graph.IsColored(state);
     }
-
+    public static void Show(int state)
+    {
+        cameraManager.Show(state);
+    }
 }
