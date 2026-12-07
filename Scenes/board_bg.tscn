@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://e1vg30763jdp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_68qk7"]
+bg_color = Color(0.88235295, 0.88235295, 0.88235295, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="Theme" id="Theme_2svm4"]
+GridContainer/constants/h_separation = 0
+GridContainer/constants/v_separation = 0
+Panel/styles/panel = SubResource("StyleBoxFlat_68qk7")
+
+[node name="BoardBG" type="GridContainer" unique_id=1276118816]
+custom_minimum_size = Vector2(600, 600)
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_2svm4")
+columns = 3
+
+[node name="Panel" type="Panel" parent="." unique_id=798291021]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="." unique_id=912871106]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel3" type="Panel" parent="." unique_id=2142896247]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="." unique_id=1200082136]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel5" type="Panel" parent="." unique_id=854299111]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel6" type="Panel" parent="." unique_id=2048981143]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel7" type="Panel" parent="." unique_id=2146873596]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel8" type="Panel" parent="." unique_id=1622465637]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+
+[node name="Panel9" type="Panel" parent="." unique_id=1629524748]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2

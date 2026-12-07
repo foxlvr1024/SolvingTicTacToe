@@ -27,7 +27,7 @@ public partial class TicTacToe : Node
     {
         binary = new Godot.Collections.Array<int>();
         binary.Add(1);
-        for(int i=1;i<9;i++)
+        for(int i=1;i<22;i++)
         {
             binary.Add(binary[i-1]*2);
         }
@@ -97,11 +97,14 @@ public partial class TicTacToe : Node
         }
     }
 
-
-    public bool IsValid(State state)
+    public static bool IsValid(State state)
     {
-        int xs = state.GetState() % 512;
-        int os = (state.GetState()-xs) / 512;
+        return IsValid(state.GetState());
+    }
+    public static bool IsValid(int state)
+    {
+        int xs = state % 512;
+        int os = (state-xs) / 512;
         int x =0;
         int o =0;
         for(int i=0;i<9;i++)

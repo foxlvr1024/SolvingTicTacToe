@@ -28,7 +28,7 @@ public partial class Main : Node2D
                 graph.AddEdge(graph.GetNode(TicTacToe.GetMoves(pom.GetState()),pom.GetState()),graph.GetNode(TicTacToe.GetMoves(pom.next[j]),pom.next[j]));
             }
         }
-        Highlight(CheckManager.GetInstance().GetOOrDraw());
+        Highlight(CheckManager.GetInstance().GetOSureWin());
     }
     // public int GetMoves(int state)
     // {

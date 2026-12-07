@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dieuyne3uj58x"]
+
+[ext_resource type="PackedScene" uid="uid://e1vg30763jdp" path="res://Scenes/board_bg.tscn" id="1_vtbwd"]
+[ext_resource type="PackedScene" uid="uid://c2kprcex0np23" path="res://Scenes/board.tscn" id="2_bwb3i"]
+
+[node name="FullBoard" type="Control" unique_id=528541213]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BoardBG" parent="." unique_id=1276118816 instance=ExtResource("1_vtbwd")]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 600.0
+
+[node name="Board" parent="." unique_id=779349854 instance=ExtResource("2_bwb3i")]
+layout_mode = 0

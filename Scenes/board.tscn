@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c2kprcex0np23"]
+
+[ext_resource type="Script" uid="uid://bicjavpp6hy7v" path="res://Scripts/Board.cs" id="1_tnbny"]
+
+[sub_resource type="Theme" id="Theme_xbcaw"]
+GridContainer/constants/h_separation = 0
+GridContainer/constants/v_separation = 0
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 144
+
+[node name="Board" type="GridContainer" unique_id=779349854]
+offset_right = 600.0
+offset_bottom = 600.0
+theme = SubResource("Theme_xbcaw")
+columns = 3
+script = ExtResource("1_tnbny")
+
+[node name="Label1" type="Label" parent="." unique_id=1706884772]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1132549997]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=189190648]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="." unique_id=497591795]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="." unique_id=1609452834]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="." unique_id=1956724093]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="." unique_id=1736607257]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="." unique_id=181016099]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label9" type="Label" parent="." unique_id=1673240098]
+layout_mode = 2
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1

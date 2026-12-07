@@ -69,6 +69,7 @@ public partial class NodeState : ColorRect
 	public void View(int n)
 	{
 		GD.Print("======");
+		GD.Print(n);
 		int xs = n%512;
 		int os = (n-xs)/512;
 		string s ="";
